@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion
 import { ArrowUpRight } from 'lucide-react'
 import { Github } from './BrandIcons'
 import { useRef } from 'react'
-import { MORE_PROJECTS, PROJECTS, type Project } from '../data/site'
+import { MORE_PROJECTS, PROJECTS, SITE, type Project } from '../data/site'
 import ProjectCover from './ProjectCover'
 import ShinigamiSlot from './Shinigami/ShinigamiSlot'
 
@@ -122,6 +122,15 @@ export default function ProjectsSection() {
             </li>
           ))}
         </ul>
+        <a
+          href={SITE.githubRepos}
+          target="_blank"
+          rel="noreferrer"
+          className="group mt-10 inline-flex items-center gap-3 rounded-full border border-bone/25 px-7 py-4 text-sm font-medium uppercase tracking-[0.2em] text-bone transition-colors duration-300 hover:border-blood hover:bg-blood/10"
+        >
+          <Github size={18} strokeWidth={1.75} /> View all repositories on GitHub
+          <ArrowUpRight size={16} strokeWidth={1.75} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
       </div>
     </section>
   )

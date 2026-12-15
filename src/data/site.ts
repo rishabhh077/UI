@@ -9,6 +9,7 @@ export const SITE = {
   email: 'rishabhprajapati2606@gmail.com',
   location: 'South Delhi, India',
   github: 'https://github.com/rishabhh077',
+  githubRepos: 'https://github.com/rishabhh077?tab=repositories',
   githubLabel: 'github.com/rishabhh077',
   linkedin: 'https://www.linkedin.com/in/rishabhh077',
   linkedinLabel: 'linkedin.com/in/rishabhh077',
@@ -22,6 +23,11 @@ export const NAV = [
   { id: 'contact', label: 'Contact' },
 ] as const
 
+export const INTERNSHIPS = [
+  { role: 'Cyber Security Analyst Intern', company: 'Thiranex', mode: 'Remote', time: 'Jul 2026 – Aug 2026' },
+  { role: 'Ethical Hacking & Cybersecurity Intern', company: 'VaultofCodes', mode: 'Remote', time: 'Jul 2026 – Aug 2026' },
+]
+
 export const ABOUT = {
   lead: "I'm a B.Tech Computer Science student at Lloyd Institute of Engineering & Technology (LIET), Greater Noida, specializing in Cybersecurity.",
   body: 'I learn by building: a phishing detector trained on 400,000+ URLs, a client-side password vault, a privacy-safe breach checker, a RAG chatbot for my college, and the 3D frontend for our Smart India Hackathon 2026 team.',
@@ -30,10 +36,9 @@ export const ABOUT = {
     { k: 'Schooling', v: 'Class XII (Science) 2024–25 and Class X 2022–23, CBSE, Doon Bharti Public School, Faridabad' },
     { k: 'Languages', v: 'Python, C, JavaScript, HTML/CSS, SQL (MySQL)' },
     { k: 'Tools & concepts', v: 'Nmap, Linux, Git and MySQL (basic) · phishing detection, applied cryptography (AES-GCM, PBKDF2, SHA hashing), password security, IAM fundamentals' },
-    { k: 'Interned', v: 'Cyber Security Analyst, Thiranex (03 Jul–02 Aug 2026, certificate ID THX-JUL0326-430) · Ethical Hacking & Cybersecurity, VaultofCodes, via the AICTE National Internship Portal (from 25 Jul 2026)' },
     { k: 'Certified', v: 'CAP, CNSP and CCSP-AWS, The SecOps Group · Oct 2025' },
-    { k: 'Also completed', v: 'Job simulations: Tata (IAM), Mastercard (Phishing), Deloitte (Cyber) via Forage, and EY (Technology Risk) · Jun–Jul 2026. Ethical Hacking with AI, Unstop (course)' },
     { k: 'Open source', v: 'GirlScript Summer of Code 2025, Tech Contributor · Hacktoberfest 2025 (DigitalOcean), Super Contributor' },
+    { k: 'Also completed', v: 'Job simulations: Tata (IAM), Mastercard (Phishing), Deloitte (Cyber) via Forage, and EY (Technology Risk) · Jun–Jul 2026. Ethical Hacking with AI, Unstop (course)' },
   ],
 }
 

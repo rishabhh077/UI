@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { useRef } from 'react'
-import { ABOUT } from '../data/site'
+import { ABOUT, INTERNSHIPS } from '../data/site'
 import ContactButton from './ContactButton'
 import ShinigamiSlot from './Shinigami/ShinigamiSlot'
 
@@ -56,6 +56,24 @@ export default function AboutSection() {
               <dd className="mt-2 text-[17px] font-light leading-relaxed text-bone/90">{f.v}</dd>
             </motion.div>
           ))}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-10% 0px' }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="order-first border-t border-blood/40 py-6 sm:col-span-2"
+          >
+            <dt className="text-sm font-medium uppercase tracking-[0.18em] text-blood">Internships</dt>
+            <dd className="mt-4 grid gap-4 sm:grid-cols-2">
+              {INTERNSHIPS.map((n) => (
+                <div key={n.company} className="rounded-2xl border border-bone/15 bg-bone/[0.04] p-5">
+                  <p className="text-[clamp(1.1rem,1.8vw,1.35rem)] font-semibold uppercase leading-snug text-bone">{n.role}</p>
+                  <p className="mt-2 text-[17px] font-medium text-bone/90">{n.company} <span className="font-light text-ash">· {n.mode}</span></p>
+                  <p className="mt-1 text-[15px] font-light tracking-wide text-blood">{n.time}</p>
+                </div>
+              ))}
+            </dd>
+          </motion.div>
         </dl>
 
         <div className="mt-14">
