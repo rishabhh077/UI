@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Kanit', ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0c0c0c;
+  --color-ink-2: #141416;
+  --color-ink-3: #1d1d21;
+  --color-bone: #ebe5d8;
+  --color-paper: #f4f2ee;
+  --color-ash: #a7a9b0;
+  --color-ash-dim: #8a8c93;
+  --color-blood: #e3261c;
+  --color-blood-deep: #5a0f1c;
+  --color-gold: #c9a45c;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scrollbar-color: #3a3a40 var(--color-ink);
+    scrollbar-width: thin;
+    caret-color: var(--color-blood);
+  }
+  body {
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-blood);
+    color: #fff;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #34343a;
+    border-radius: 10px;
+    border: 2px solid var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blood);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* The brief pins a silver gradient on the big headings. */
+  .silver {
+    background: linear-gradient(178deg, #fbfbfc 8%, #c9ccd3 42%, #8d929b 78%, #5f646c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .silver-dark {
+    background: linear-gradient(178deg, #2a2b2f 10%, #0c0c0c 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Cursor feedback when the pointer is over Vesper. */
+html.over-shinigami,
+html.over-shinigami * {
+  cursor: grab;
+}
+html.dragging-shinigami,
+html.dragging-shinigami * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+@keyframes fog-drift {
+  from { transform: translate3d(-4%, 0, 0) scale(1.05); }
+  to { transform: translate3d(4%, -2%, 0) scale(1.12); }
+}
+@keyframes hint {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+@keyframes vesper-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
