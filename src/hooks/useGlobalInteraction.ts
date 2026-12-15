@@ -60,6 +60,27 @@ export function useGlobalInteraction() {
       }
     }
 
+    // Touch: a swipe over Vesper must still scroll the page, so a touch only grabs him
+    // after a short press-and-hold without moving. A quick tap is a "poke".
+    const HOLD_MS = 280
+    const SLOP = 10
+    let holdTimer = 0
+    let pendingTouch = false
+
+    const startDrag = (x: number, y: number) => {
+      bus.drag.active = true
+      bus.drag.grabX = x
+      bus.drag.grabY = y
+      bus.drag.x = 0
+      bus.drag.y = 0
+      document.documentElement.classList.add('dragging-shinigami')
+    }
+
+    const cancelPending = () => {
+      window.clearTimeout(holdTimer)
+      pendingTouch = false
+    }
+
     const onPointerDown = (e: PointerEvent) => {
       bus.pointer.x = e.clientX
       bus.pointer.y = e.clientY
@@ -74,26 +95,37 @@ export function useGlobalInteraction() {
       downAt = performance.now()
       downX = e.clientX
       downY = e.clientY
-      bus.drag.active = true
-      bus.drag.grabX = e.clientX
-      bus.drag.grabY = e.clientY
-      bus.drag.x = 0
-      bus.drag.y = 0
-      document.documentElement.classList.add('dragging-shinigami')
-      // Stop text selection / touch scrolling while holding the character.
+      if (e.pointerType === 'touch') {
+        pendingTouch = true
+        window.clearTimeout(holdTimer)
+        holdTimer = window.setTimeout(() => {
+          if (!pendingTouch) return
+          pendingTouch = false
+          startDrag(bus.pointer.x, bus.pointer.y)
+          triggerReaction('startle')
+          navigator.vibrate?.(12)
+        }, HOLD_MS)
+        return
+      }
+      startDrag(e.clientX, e.clientY)
+      // Stop text selection while holding the character with a mouse or pen.
       e.preventDefault()
     }
 
     const endPress = (e: PointerEvent) => {
       if (!pressedCharacter) return
       pressedCharacter = false
+      const wasPending = pendingTouch
+      cancelPending()
       const moved = Math.hypot(e.clientX - downX, e.clientY - downY)
       const held = performance.now() - downAt
+      const wasDragging = bus.drag.active
       bus.drag.active = false
       document.documentElement.classList.remove('dragging-shinigami')
-      if (moved < 6 && held < 450) {
+      if (e.type === 'pointercancel' && !wasDragging) return // the browser took it as a scroll
+      if (moved < SLOP && held < 450 && (wasPending || !wasDragging || e.pointerType !== 'touch')) {
         triggerReaction(Math.random() < 0.6 ? 'laugh' : 'startle')
-      } else {
+      } else if (wasDragging) {
         suppressNextClick = moved >= 6
         triggerReaction('smirk')
       }
@@ -114,14 +146,16 @@ export function useGlobalInteraction() {
       markInteraction()
     }
 
-    // Touch: a non-passive touchstart is the only way to stop the page from scrolling
-    // when the visitor grabs the character on a phone.
-    const onTouchStart = (e: TouchEvent) => {
+    // Once a press-and-hold has grabbed him, stop the page scrolling under the finger.
+    // Before that, any movement past the slop cancels the grab and the swipe scrolls.
+    const onTouchMove = (e: TouchEvent) => {
       const t = e.touches[0]
-      if (!t || !bus.hitTest?.(t.clientX, t.clientY)) return
-      const target = e.target as Element | null
-      if (target?.closest('a,button')) return
-      e.preventDefault()
+      if (pendingTouch && t && Math.hypot(t.clientX - downX, t.clientY - downY) > SLOP) cancelPending()
+      if (bus.drag.active && e.cancelable) e.preventDefault()
+    }
+    // Long-pressing him should not open the browser's context menu or text callout.
+    const onContextMenu = (e: Event) => {
+      if (pressedCharacter) e.preventDefault()
     }
 
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -135,7 +169,8 @@ export function useGlobalInteraction() {
     window.addEventListener('pointercancel', endPress)
     document.documentElement.addEventListener('pointerleave', onPointerLeave)
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('touchstart', onTouchStart, { passive: false })
+    window.addEventListener('touchmove', onTouchMove, { passive: false })
+    window.addEventListener('contextmenu', onContextMenu)
     mq.addEventListener('change', onMq)
     bus.scrollY = window.scrollY
     return () => {
@@ -146,7 +181,9 @@ export function useGlobalInteraction() {
       window.removeEventListener('pointercancel', endPress)
       document.documentElement.removeEventListener('pointerleave', onPointerLeave)
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('touchstart', onTouchStart)
+      window.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('contextmenu', onContextMenu)
+      cancelPending()
       mq.removeEventListener('change', onMq)
     }
   }, [])

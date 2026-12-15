@@ -37,7 +37,7 @@ export default function HeroSection() {
             id="hero"
             mode="hero"
             priority={10}
-            className="absolute left-1/2 top-[-8svh] bottom-[-2svh] w-[min(88vw,560px)] -translate-x-1/2 md:top-[-13svh] md:bottom-[-1svh] lg:top-[-14svh]"
+            className="absolute left-1/2 top-[-8svh] bottom-[-2svh] w-[min(88vw,560px)] -translate-x-1/2 md:top-[max(-13svh,-5.5rem)] md:bottom-[-1svh] lg:top-[max(-14svh,-5.5rem)]"
           />
           {!gl && (
             <div className="absolute left-1/2 top-[-4svh] bottom-0 w-[min(70vw,360px)] -translate-x-1/2">

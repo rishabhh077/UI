@@ -52,7 +52,7 @@ export default function Navbar() {
                   <a
                     href={`#${n.id}`}
                     aria-current={on ? 'location' : undefined}
-                    className={`relative block rounded-full px-5 py-2 text-[13px] font-medium uppercase tracking-[0.2em] transition-[color,opacity] duration-300 ${
+                    className={`relative block whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] lg:px-5 font-medium uppercase tracking-[0.2em] transition-[color,opacity] duration-300 ${
                       on ? 'text-bone' : 'text-bone/55 hover:text-bone'
                     }`}
                   >
@@ -73,7 +73,7 @@ export default function Navbar() {
 
         <a
           href={`mailto:${SITE.email}`}
-          className="hidden rounded-full border border-bone/20 px-5 py-2 text-[13px] font-medium uppercase tracking-[0.2em] text-bone/80 transition-colors duration-300 hover:border-blood hover:text-bone md:block"
+          className="hidden whitespace-nowrap rounded-full border border-bone/20 px-5 py-2 text-[13px] font-medium uppercase tracking-[0.2em] text-bone/80 transition-colors duration-300 hover:border-blood hover:text-bone lg:block"
         >
           Say hello
         </a>
