@@ -24,7 +24,7 @@ npm run dev
 npm run build
 ```
 
-Pushing to `main` deploys with GitHub Actions (`.github/workflows/deploy.yml`). In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**. The site is served at `/UI/`; set `BASE_PATH` to build for another path.
+Pushing to `main` deploys with GitHub Actions (`.github/workflows/deploy.yml`). In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**. The build uses relative paths, so it works under any repository name (currently `https://rishabhh077.github.io/rishabh_UI/`).
 
 ## Content
 

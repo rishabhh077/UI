@@ -2,9 +2,10 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// GitHub Pages serves this repo at /UI/. Override with BASE_PATH for other hosts.
+// Override with BASE_PATH (e.g. "/") if a host needs an absolute base.
 export default defineConfig({
-  base: process.env.BASE_PATH ?? '/UI/',
+  // Relative base: works at any repo name (/rishabh_UI/, /UI/) or a custom domain.
+  base: process.env.BASE_PATH ?? './',
   plugins: [react(), tailwindcss()],
   build: {
     target: 'es2020',
